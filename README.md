@@ -1,1 +1,1 @@
-# Photoshop-Management-Studio
+# Aviator-Hash-Scanner
