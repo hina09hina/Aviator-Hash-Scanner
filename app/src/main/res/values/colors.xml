@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bg0">#0B0E13</color>
+    <color name="bg1">#141920</color>
+    <color name="line">#232A34</color>
+    <color name="txt">#E8EAED</color>
+    <color name="muted">#9AA0A6</color>
+    <color name="accent">#4C8DFF</color>
+    <color name="safe">#4CD08A</color>
+    <color name="mid">#F5B950</color>
+    <color name="high">#FF6B6B</color>
+</resources>

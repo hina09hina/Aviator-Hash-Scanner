@@ -1,0 +1,21 @@
+PLAY CONSOLE — PHOTO PERMISSION DECLARATION DRAFT
+
+Use this as a starting point for the READ_MEDIA_IMAGES declaration. The declaration is not a guarantee of approval; Google evaluates whether broad access is genuinely necessary for the app's advertised core functionality.
+
+Core functionality
+Aviator Hash Scanner is an on-device SHA-256 image scanner. Its library-index feature searches the user's existing and newly added photos for visible 64-character hexadecimal SHA-256 fingerprints. It uses on-device OCR, stores matching values in a local index, and lets the user inspect and compare those values.
+
+Why READ_MEDIA_IMAGES is needed
+The user can explicitly select one image through Android Photo Picker for a one-off scan without granting broad photo access. The separate library-index feature is designed to enumerate the user's image collection and process existing images in batches, then check for newly added images during scheduled background scans. A Photo Picker grant is limited to media the user individually selects; it does not provide the complete collection needed for this whole-library indexing feature. READ_MEDIA_IMAGES is requested only for that feature.
+
+How the data is used
+Images are processed on the device using OCR. Only detected 64-character hexadecimal values and their local media references are stored in the app's local index. Images, OCR text, and detected values are not uploaded by the app. No camera permission is requested. If the user declines broad photo access, one-off Photo Picker scans and manual hash inspection remain available.
+
+Important before submitting
+- Make automatic whole-library indexing a prominent, truthful part of the Play Store listing and in-app description. Do not claim broad indexing is core if it is not central to the released app.
+- Complete the Play Console declaration and provide the requested demonstration video showing the user grant permission and the app performing whole-library indexing.
+- Show the in-app permission explanation before the system prompt.
+- Ensure the published privacy policy matches the actual app behavior and the permission declaration.
+- If Google determines that Photo Picker is sufficient for the app's core functionality, it can still reject READ_MEDIA_IMAGES even with this explanation.
+
+The in-app policy text was updated in this patch. Before submission, update the hosted privacy page at https://decryptor.net/privacy-policy/ to match the same Photo Picker / broad-indexing distinction, sample-image behavior, on-device processing, and permission list.

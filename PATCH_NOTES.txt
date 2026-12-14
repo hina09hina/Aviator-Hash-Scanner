@@ -1,0 +1,46 @@
+Aviator Hash Scanner — focused reliability and reviewability patch
+
+Behavior preserved
+- SHA-256-only detection: exactly 64 hexadecimal characters (256 bits / 32 bytes).
+- Inspector, report, comparison, and hash index remain consistent; no MD5, SHA-1, Ethereum-address, or other hash lengths were added.
+- Full photo-library permission is retained for automatic whole-library indexing.
+- No camera permission is declared in the app manifest.
+
+Changes
+- Added HashExtractor.java and routed BOTH manual image OCR and background gallery OCR through the same extractor. It tolerates common OCR line-wrap/spacing, multiple hashes on one line, and O/I/L confusions, but returns only strict 64-character hex values.
+- Changed the manual “Choose image from gallery” action to Android Photo Picker, allowing one-off scans without broad library permission.
+- Added an in-app sample screenshot asset with SHA-256("hello") and a “Try sample screenshot” button. It exercises OCR, local indexing, and inspection without asking a reviewer to prepare a screenshot.
+- Added “Add sample to Photos (indexing test)” for a separate MediaStore/background-indexing test.
+- Added concise in-app Quick Test instructions.
+- Reworked background image decoding to size sampling from real pixel dimensions rather than compressed file size; raised the maximum processing dimension and eligible file-size ceiling; reduced concurrent image workers; increased OCR wait timeout to 30 seconds.
+- Manual image scanning now uses the same image decoder as background indexing.
+- Full-photo / selected-photo access changes reset scan cursors so newly visible images can be backfilled.
+- Re-queues indexing when the app resumes after permission changes; one-time forward scan work is unique.
+- Renamed the manual quick-scan setting to “Index latest 500 images” so the label matches its actual limit.
+- Removed the direct REQUEST_IGNORE_BATTERY_OPTIMIZATIONS permission/request and first-run battery-settings popup. The optional standard battery-settings shortcut remains in Settings.
+- Added HashExtractor unit tests and JUnit dependency.
+
+Files changed / added
+- app/src/main/AndroidManifest.xml
+- app/src/main/java/com/hashlens/aviator/Access.java
+- app/src/main/java/com/hashlens/aviator/App.java
+- app/src/main/java/com/hashlens/aviator/Grab.java
+- app/src/main/java/com/hashlens/aviator/HashExtractor.java (new)
+- app/src/main/java/com/hashlens/aviator/MainActivity.java
+- app/src/main/java/com/hashlens/aviator/Prefs.java
+- app/src/main/assets/sample_sha256.png (new)
+- app/src/test/java/com/hashlens/aviator/HashExtractorTest.java (new)
+- app/build.gradle.kts
+
+Review/support files
+- PLAY_CONSOLE_DECLARATION.txt — suggested, factual wording for the READ_MEDIA_IMAGES declaration.
+- TESTING_README.txt — manual QA steps for the developer/reviewer.
+
+Validation performed here
+- HashExtractor compiled with javac and passed tests for plain, spaced, line-wrapped, and OCR-confused SHA-256 strings; 32-char, 40-char, and invalid-hex inputs were rejected.
+- AndroidManifest.xml parsed successfully.
+- Sample PNG was checked at 1920 × 1080; its visible hash is SHA-256("hello").
+- Source manifest does not declare android.permission.CAMERA; it does retain READ_MEDIA_IMAGES and READ_MEDIA_VISUAL_USER_SELECTED.
+
+Not verified
+A full Android Gradle build and device/emulator test could not be completed in this environment: no Android SDK was configured, and the Gradle wrapper could not download its distribution because network access was unavailable. Build and test the release variant in Android Studio before Play submission.
